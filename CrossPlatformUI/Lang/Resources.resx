@@ -337,6 +337,10 @@ Also writes an ap.yaml file for the Archipelago world with the slot name, seed, 
 <value>Adds the item locations of the palaces to the priority_locations in the ap.yaml, so Archipelago
 fills them with progression items first.</value>
 	</data>
+	<data name="ShowSimilarItemsAsZelda2ToolTip" xml:space="preserve">
+<value>Written to the ap.yaml as show_similar_items_as_zelda2. Items from other games whose name is similar
+to a Zelda II item (for example a Candle, Key or Heart Container) are shown as that Zelda II item.</value>
+	</data>
 	<data name="ProgressionBalancingToolTip" xml:space="preserve">
 <value>Archipelago's progression_balancing option, written to the ap.yaml. Higher values make Archipelago move
 progression items to earlier spheres so you wait less on other players. Normal is 50 (Archipelago's default),

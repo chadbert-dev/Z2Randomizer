@@ -68,6 +68,7 @@ public class ApYamlTests
               flags: "RANBvv1h+/="
               hash: "ABCDEF"
               progression_balancing: 50
+              show_similar_items_as_zelda2: false
               replace_fire_with_dash: false
               start_magic_containers: 4
               start_heart_containers: 4
@@ -253,6 +254,18 @@ public class ApYamlTests
         props.ProgressionBalancing = ProgressionBalancing.EXTREME;
 
         Build(props, Manifest(), Routes()).Should().Contain("  progression_balancing: 99\n");
+    }
+
+    [TestMethod]
+    public void Build_WritesShowSimilarItemsAsZelda2()
+    {
+        var props = Props();
+
+        Build(props, Manifest(), Routes()).Should().Contain("  show_similar_items_as_zelda2: false\n");
+
+        props.ShowSimilarItemsAsZelda2 = true;
+
+        Build(props, Manifest(), Routes()).Should().Contain("  show_similar_items_as_zelda2: true\n");
     }
 
     [TestMethod]

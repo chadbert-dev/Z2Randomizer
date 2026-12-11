@@ -143,6 +143,7 @@ public class RandomizerProperties
     public bool ArchipelagoMode { get; set; }
     [NotMapped]
     public bool PrioritizePalaceItems { get; set; }
+    public bool ShowSimilarItemsAsZelda2 { get; set; }
     [NotMapped]
     public bool HintMarkers { get; set; }
     [NotMapped]

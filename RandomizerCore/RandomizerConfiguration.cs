@@ -846,6 +846,13 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
     private bool prioritizePalaceItems = false;
 
     /// <summary>
+    /// Written to the Archipelago YAML so other games' items with a similar name to a Zelda II item are shown as that item.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    private bool showSimilarItemsAsZelda2 = false;
+
+    /// <summary>
     /// Written to the Archipelago YAML as progression_balancing (0-99). 50 is Archipelago's default.
     /// </summary>
     [Reactive]
@@ -1505,6 +1512,7 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
 
         properties.ArchipelagoMode = archipelagoMode;
         properties.PrioritizePalaceItems = prioritizePalaceItems;
+        properties.ShowSimilarItemsAsZelda2 = showSimilarItemsAsZelda2;
         properties.HintMarkers = hintMarkers;
         properties.ProgressionBalancing = progressionBalancing;
         if (archipelagoMode)
