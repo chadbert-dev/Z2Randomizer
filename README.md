@@ -1,8 +1,10 @@
 # Z2Randomizer Archipelago Edition
 AP fork of the Zelda 2 Randomizer originally by Digshake ([Twitch](https://www.twitch.tv/digshake)\) and currently maintained by Ellendar ([Twitch](https://www.twitch.tv/ellendar)\).
+
 AP fork maintained by Chadbert ([Twitch](https://www.twitch.tv/chadbert)\)
 
 Original source is at https://bitbucket.org/digshake/z2randomizer/src/master/
+
 Upstream source is at https://github.com/Ellendar/Z2Randomizer/
 
 ## AP Instructions
@@ -51,8 +53,9 @@ Additional notes:
 > The releases includes a modification of the emotracker tracker pack for Z2R that was originally developed by dududedude. This just fixes layout issues with Poptracker and enables the Poptracker AP based autotracking.
 
 ## AP implementation credits
-Main developer: Chadbert
-Additional development: TheGobOne
+Development: 
+- Chadbert
+- TheGobOne
 
 Playtesting:
 - Jaylow
@@ -64,6 +67,7 @@ The Archipelago features were developed with the help of AI. Specifically we hav
 
 AI is only used for writing code, fixing bugs, and writing patch notes. It is not going to be used to create art. We fully believe that art is inherently human.
 
+-----
 [Download](https://github.com/chadbert-dev/Z2Randomizer/releases) - Download the latest version.
 
 [Discord](https://discord.com/invite/BsK47Nsrde) - Questions? Requests? Memes? Come visit our discord server.
