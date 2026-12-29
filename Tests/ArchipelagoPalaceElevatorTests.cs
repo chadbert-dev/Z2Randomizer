@@ -69,6 +69,24 @@ public class ArchipelagoPalaceElevatorTests
         block[ArchipelagoSignature.FeaturesOffset].Should().Be((byte)features);
     }
 
+    [TestMethod]
+    public void ElevatorLock_CopiesTheItemPageAndOnlyChangesTilesFE_FF()
+    {
+        const int chrStart = 16 + 16 * 0x4000;
+        var rom = new byte[chrStart + 0x20000];
+        rom[4] = 16;
+        for (int i = 0; i < 0x400; i++) { rom[chrStart + 0x1A000 + i] = (byte)(i * 7 + 1); }
+        var before = (byte[])rom.Clone();
+
+        ArchipelagoElevatorLock.Apply(rom);
+
+        rom.AsSpan(chrStart + 0x1A400, 0x3E0).SequenceEqual(before.AsSpan(chrStart + 0x1A000, 0x3E0)).Should().BeTrue();
+        rom.AsSpan(chrStart + 0x1A7E0, 0x20).SequenceEqual(ArchipelagoElevatorLock.Keyhole).Should().BeTrue();
+        // nothing outside bank $69 changed
+        rom.AsSpan(0, chrStart + 0x1A400).SequenceEqual(before.AsSpan(0, chrStart + 0x1A400)).Should().BeTrue();
+        rom.AsSpan(chrStart + 0x1A800).SequenceEqual(before.AsSpan(chrStart + 0x1A800)).Should().BeTrue();
+    }
+
     /// <summary>
     /// Whole seeds with the option on, across flag sets. These need the vanilla ROM, like ArchipelagoSeedTests.
     /// </summary>
@@ -100,6 +118,10 @@ public class ArchipelagoPalaceElevatorTests
         var rom = result.romdata!;
         // PRG bank 7 $D8D3, "lda $0743" in vanilla, now "jsr PalaceElevatorInput"
         rom[16 + 7 * 0x4000 + (0xd8d3 - 0xc000)].Should().Be(0x20);
+        // $EF8E, the end of the elevator's draw routine, now "jmp DrawElevatorLock"
+        rom[16 + 7 * 0x4000 + (0xef8e - 0xc000)].Should().Be(0x4c);
+        rom.AsSpan(ROM.ChrRomOffset + ArchipelagoElevatorLock.KeyholeChrOffset, 32)
+            .SequenceEqual(ArchipelagoElevatorLock.Keyhole).Should().BeTrue();
         // no entrance leads further in any way but its elevator: nothing to the right
         foreach (var palace in hyrule.palaces)
         {

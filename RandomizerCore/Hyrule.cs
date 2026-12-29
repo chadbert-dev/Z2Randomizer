@@ -526,6 +526,11 @@ public class Hyrule
             {
                 ArchipelagoHintMark.Apply(ROMData.rawdata);
             }
+            if (props.ArchipelagoMode && props.AddPalaceElevators)
+            {
+                // copies the item sprite page, so it comes after everything that writes it
+                ArchipelagoElevatorLock.Apply(ROMData.rawdata);
+            }
             return new RandomizerResult(true, ROMData.rawdata, rom.debugfile, string.Join(Environment.NewLine, rom.messages.Select(x => x.ToString())));
         }
         catch(Exception e)
@@ -3924,7 +3929,8 @@ FlagHudUpdate:
     {
         bool randomizeMusic = !props.DisableMusic && props.RandomizeMusic;
 
-        rom.ChangeMapperToMMC5(engine, GetPalaceOrder(), props.DisableHUDLag, randomizeMusic, props.MarioMode); // will make output vary with customize tab options
+        rom.ChangeMapperToMMC5(engine, GetPalaceOrder(), props.DisableHUDLag, randomizeMusic, props.MarioMode,
+            props.ArchipelagoMode && props.AddPalaceElevators); // will make output vary with customize tab options
         // the second flag determines if we should add the "randomizer" text, but we don't have a "vanilla" option
         // right now, so this is just always off, except when i manually make an update
         rom.AddRandomizerToTitle(engine, props.MarioMode, IS_RANDOMIZED);

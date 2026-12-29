@@ -644,6 +644,11 @@ SwapCHR:
     adc #1
     ; sta SpChrBank7Reg ; Reserve the last sprite bank for new custom item tiles
     sta BgChrBank3Reg
+.ifdef AP_PALACE_ELEVATORS
+    ; a locked elevator maps its own copy of the item bank (PalaceElevators.s)
+    lda #$68
+    sta SpChrBank7Reg
+.endif
     lda #0
     rts
 

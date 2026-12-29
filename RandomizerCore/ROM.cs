@@ -406,7 +406,7 @@ public class ROM
         }
     }
 
-    public void ChangeMapperToMMC5(Assembler asm, int[] palaceOrder, bool preventFlash, bool enableZ2Ft, bool enableZ2Mario)
+    public void ChangeMapperToMMC5(Assembler asm, int[] palaceOrder, bool preventFlash, bool enableZ2Ft, bool enableZ2Mario, bool palaceElevators)
     {
         var a = asm.Module();
         AssignRealPalaceLocations(a, palaceOrder);
@@ -414,6 +414,8 @@ public class ROM
         a.Assign("ENABLE_Z2FT", enableZ2Ft ? 1 : 0);
         if (enableZ2Mario)
             a.Assign("ENABLE_Z2_MARIO", 1);
+        if (palaceElevators)
+            a.Assign("AP_PALACE_ELEVATORS", 1);
         a.Code(Util.ReadResource("Z2Randomizer.RandomizerCore.Asm.MMC5.s"), "mmc5_conversion.s");
         // Copy the ganon laugh from bank F to bank 1F
         a.Segment("PRG1F");
