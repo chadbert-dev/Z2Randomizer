@@ -23,7 +23,7 @@ public static class ArchipelagoElevatorLock
 
     /// <summary>The keyhole in the top tile ($fe). The bottom tile ($ff) is blank, as a slab is only 8 pixels tall.</summary>
     public static readonly byte[] Keyhole = Convert.FromHexString(
-        "FF99BDBD999199FF007E7E7E7E7E7E00" + "00000000000000000000000000000000");
+        "FFE7C3C3E7EFE7FF007E7E7E7E7E7E00" + "00000000000000000000000000000000");
 
     /// <summary>
     /// Copies the item page and adds the keyhole. Call after everything else that writes bank $68.

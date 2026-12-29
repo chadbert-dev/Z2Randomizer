@@ -49,7 +49,7 @@ IsElevatorLocked:
 ITEM_SPRITE_BANK = $68
 LOCKED_SPRITE_BANK = $69
 LOCKED_TILE = $ff           ; odd = $1000 pattern table, top tile $fe
-LOCKED_PALETTE = 3          ; vanilla elevators use sprite palette 1
+LOCKED_PALETTE = 2          ; vanilla elevators use sprite palette 1
 
 ; the end of the elevator's draw routine: "ldx $10", "rts". y = the elevator's first OAM offset + 20
 .org $ef8e
