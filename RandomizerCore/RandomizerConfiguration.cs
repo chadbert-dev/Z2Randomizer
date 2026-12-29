@@ -846,6 +846,14 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
     private bool prioritizePalaceItems = false;
 
     /// <summary>
+    /// Archipelago mode: each palace's entrance elevator is locked until the multiworld gives that palace's elevator
+    /// item. Palaces 1-6 get two item rooms each, to make space for the new items.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    private bool addPalaceElevators = false;
+
+    /// <summary>
     /// Written to the Archipelago YAML so other games' items with a similar name to a Zelda II item are shown as that item.
     /// </summary>
     [Reactive]
@@ -1512,6 +1520,7 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
 
         properties.ArchipelagoMode = archipelagoMode;
         properties.PrioritizePalaceItems = prioritizePalaceItems;
+        properties.AddPalaceElevators = archipelagoMode && addPalaceElevators;
         properties.ShowSimilarItemsAsZelda2 = showSimilarItemsAsZelda2;
         properties.HintMarkers = hintMarkers;
         properties.ProgressionBalancing = progressionBalancing;
@@ -1669,6 +1678,8 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
             while (!properties.HasEnoughSpaceToAllocateItems());
         }
 
+        ApplyPalaceElevatorRoomCounts(properties);
+
         return properties;
     }
 
@@ -1689,6 +1700,31 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
         properties.ShuffleEnemyHP = shuffleEnemyHP;
         properties.ShuffleBossHP = shuffleBossHP;
         properties.EnemyXPDrops = enemyXPDrops;
+    }
+
+    /// <summary>
+    /// Palace elevator items need somewhere to go, so palaces 1-6 get exactly two item rooms each, whatever the item
+    /// room setting says. The Great Palace has none, as always.
+    /// </summary>
+    public static void ApplyPalaceElevatorRoomCounts(RandomizerProperties properties)
+    {
+        if (!properties.AddPalaceElevators)
+        {
+            return;
+        }
+        if (properties.MarioMode)
+        {
+            throw new UserFacingException("Palace Elevators",
+                "Mario mode leaves no room in the ROM for palace elevators. Turn off one of the two.");
+        }
+        if (properties.PalaceStyles.Take(6).Any(style => style == PalaceStyle.VANILLA))
+        {
+            throw new UserFacingException("Palace Elevators",
+                "Vanilla palaces have room for only one item, but palace elevators need two item rooms per palace. " +
+                "Change the palace style or turn off Add palace elevators.");
+        }
+        properties.PalaceItemRoomCounts = [2, 2, 2, 2, 2, 2, 0];
+        properties.UsePalaceItemRoomCountIndicator = false;
     }
 
     public void AssignPalaceItemCounts(RandomizerProperties properties, Random r)

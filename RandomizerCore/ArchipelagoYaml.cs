@@ -118,6 +118,8 @@ public static partial class ApYamlBuilder
         sb.Append("  crystals_required: ").Append(props.StartGems).Append('\n');
         // the palaces can swap places, so this says which boss location belongs to the Great Palace
         sb.Append("  great_palace: ").Append(Key(greatPalaceBossId)).Append('\n');
+        // palace entrance elevators are locked until the multiworld gives their item
+        sb.Append("  add_palace_elevators: ").Append(props.AddPalaceElevators ? "true" : "false").Append('\n');
         // magic containers needed before Granny's basement in New Kasuto opens
         sb.Append("  new_kasuto_basement_requirement: ").Append(props.NewKasutoBasementRequirement).Append('\n');
         // The kinds of items that are shuffled into Archipelago. For the ones that are not, the randomizer places the

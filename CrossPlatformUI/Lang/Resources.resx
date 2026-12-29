@@ -333,6 +333,11 @@ Archipelago locations and the randomizer places those items itself.
 
 Also writes an ap.yaml file for the Archipelago world with the slot name, seed, logic options, the RAM flag of every AP item location and what is needed to reach each of them.</value>
 	</data>
+	<data name="AddPalaceElevatorsToolTip" xml:space="preserve">
+<value>Adds an elevator item for each palace to the multiworld. A palace's entrance elevator does not work until
+you receive its item. Palaces 1-6 get two item rooms each to make space, which overrides the palace item room
+setting. Does not work with the Vanilla palace style or Mario mode.</value>
+	</data>
 	<data name="PrioritizePalaceItemsToolTip" xml:space="preserve">
 <value>Adds the item locations of the palaces to the priority_locations in the ap.yaml, so Archipelago
 fills them with progression items first.</value>

@@ -566,6 +566,9 @@ TimestampId TsTowns
 ; (ApTimeReceivedItems in StatTracking.s). A fixed address so that nothing else moves: it is above everything
 ; allocated below (mario's variables end before $01bd) and ClearStackRAM zeroes it at reset. Client.py writes it.
 ApStatMailbox = $01bc
+; Archipelago palace elevators: bit n-1 set = the client has opened palace n (PalaceElevators.s). Same reasoning as
+; the mailbox above. Client.py writes it.
+ApElevatorMask = $01bd
 
 StackRAMBase = $0120
 SET_RES_BASE StackRAMBase

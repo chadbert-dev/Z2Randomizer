@@ -33,6 +33,8 @@ public static class ArchipelagoSignature
     public const int FeaturesOffset = 0x05;
     /// <summary>The ROM times the items flagged in ApStatMailbox for the stats screen (Asm/StatTracking.s).</summary>
     public const byte ItemTimesFeature = 0x01;
+    /// <summary>Palace entrance elevators are locked until the client sets their ApElevatorMask bit.</summary>
+    public const byte PalaceElevatorsFeature = 0x02;
 
     private const int SlotNameOffset = 0x08;
     private const int SeedOffset = 0x18;
@@ -64,7 +66,7 @@ public static class ArchipelagoSignature
         return null;
     }
 
-    public static byte[] Build(string slotName, string seed, int seedHash, bool itemTimes)
+    public static byte[] Build(string slotName, string seed, int seedHash, bool itemTimes, bool palaceElevators = false)
     {
         if (ValidateSlotName(slotName) is { } error)
         {
@@ -73,7 +75,7 @@ public static class ArchipelagoSignature
         byte[] block = new byte[Size];
         Magic.CopyTo(block, 0);
         block[4] = Version;
-        block[FeaturesOffset] = itemTimes ? ItemTimesFeature : (byte)0;
+        block[FeaturesOffset] = (byte)((itemTimes ? ItemTimesFeature : 0) | (palaceElevators ? PalaceElevatorsFeature : 0));
         Encoding.ASCII.GetBytes(slotName).CopyTo(block, SlotNameOffset);
         // seeds can be any text, but only ASCII fits; anything else is replaced so the length stays the same
         string asciiSeed = new string(seed.Select(c => c >= ' ' && c <= '~' ? c : '?').ToArray());
@@ -95,11 +97,12 @@ public static class ArchipelagoSignature
     }
 
     /// <summary>Writes the block into the fixed bank at <see cref="CpuAddress"/>.</summary>
-    public static void Write(Assembler asm, string slotName, string seed, int seedHash, bool itemTimes)
+    public static void Write(Assembler asm, string slotName, string seed, int seedHash, bool itemTimes,
+        bool palaceElevators = false)
     {
         var a = asm.Module();
         a.Segment("PRG7");
         a.Org(CpuAddress);
-        a.Byt(Build(slotName, seed, seedHash, itemTimes));
+        a.Byt(Build(slotName, seed, seedHash, itemTimes, palaceElevators));
     }
 }

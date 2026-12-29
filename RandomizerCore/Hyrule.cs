@@ -580,7 +580,9 @@ public class Hyrule
             romHash +
             Util.ByteArrayToHexString(rngState) +
             // only Archipelago ROMs have a slot name, so every other hash is unchanged
-            (props.ArchipelagoMode ? props.ArchipelagoSlotName : "")
+            (props.ArchipelagoMode ? props.ArchipelagoSlotName : "") +
+            // the elevator lock changes the ROM, so its seeds get their own hash
+            (props.AddPalaceElevators ? "PalaceElevators" : "")
         ));
     }
 
@@ -3942,7 +3944,17 @@ FlagHudUpdate:
         if (props.ArchipelagoMode)
         {
             ArchipelagoSignature.Write(engine, props.ArchipelagoSlotName, props.Seed ?? "", SeedHash,
-                ArchipelagoSignature.TimesItems(props));
+                ArchipelagoSignature.TimesItems(props), props.AddPalaceElevators);
+            if (props.AddPalaceElevators)
+            {
+                var elevators = engine.Module();
+                elevators.Code(Util.ReadResource("Z2Randomizer.RandomizerCore.Asm.PalaceElevators.s"), "palace_elevators.s");
+                elevators.Segment("PRG7");
+                elevators.Reloc();
+                elevators.Label("ElevatorEntranceMaps");
+                elevators.Byt(palaces.Select(p => p.Entrance!.Map).ToArray());
+                elevators.Export("ElevatorEntranceMaps");
+            }
             // The client writes music requests, which must not stall the crystal placement
             engine.Module().Code(Util.ReadResource("Z2Randomizer.RandomizerCore.Asm.CrystalFanfare.s"), "crystal_fanfare.s");
             if (ArchipelagoHintMark.Enabled(props))

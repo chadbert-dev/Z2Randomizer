@@ -74,6 +74,7 @@ public class ApYamlTests
               start_heart_containers: 4
               crystals_required: 6
               great_palace: EAST_GREAT_PALACE:room1
+              add_palace_elevators: false
               new_kasuto_basement_requirement: 7
               include_spells_in_shuffle: true
               include_sword_techs_in_shuffle: false
@@ -285,6 +286,15 @@ public class ApYamlTests
         props.PrioritizePalaceItems = true;
 
         Build(props, manifest, routes).Should().Contain("  priority_locations: [EAST_PALACE:room2]\n");
+    }
+
+    [TestMethod]
+    public void Build_SaysWhenThePalaceElevatorsAreOn()
+    {
+        var props = Props();
+        props.AddPalaceElevators = true;
+
+        Build(props, Manifest(), Routes()).Should().Contain("  add_palace_elevators: true\n");
     }
 
     [TestMethod]
