@@ -861,6 +861,13 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
     private bool showSimilarItemsAsZelda2 = false;
 
     /// <summary>
+    /// Written to the Archipelago YAML as death_link. The apworld and client share the deaths, the ROM does not change.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    private bool deathLink = false;
+
+    /// <summary>
     /// Written to the Archipelago YAML as progression_balancing (0-99). 50 is Archipelago's default.
     /// </summary>
     [Reactive]
@@ -1522,6 +1529,7 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
         properties.PrioritizePalaceItems = prioritizePalaceItems;
         properties.AddPalaceElevators = archipelagoMode && addPalaceElevators;
         properties.ShowSimilarItemsAsZelda2 = showSimilarItemsAsZelda2;
+        properties.DeathLink = deathLink;
         properties.HintMarkers = hintMarkers;
         properties.ProgressionBalancing = progressionBalancing;
         if (archipelagoMode)

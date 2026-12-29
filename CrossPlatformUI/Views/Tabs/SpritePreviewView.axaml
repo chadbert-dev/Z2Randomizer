@@ -73,7 +73,7 @@
                 assists:TextFieldAssist.Label="Output Filename"
                 Text="{Binding OutputFilenameTemplate}"
             >
-              <ToolTip.Tip><TextBlock Text="%f = flags, %s = seed, %h = hash, %d = date/time, %v = version, %g = game (Z2, Z2M)"/></ToolTip.Tip>
+              <ToolTip.Tip><TextBlock Text="%f = flags, %s = seed, %h = hash, %d = date/time, %v = version, %g = game (Z2, Z2M), %a = Archipelago slot name"/></ToolTip.Tip>
             </TextBox>
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Vertical">

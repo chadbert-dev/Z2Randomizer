@@ -325,6 +325,13 @@ public class FlagsTests
     }
 
     [TestMethod]
+    public void OutputFilenameSlotName()
+    {
+        Assert.AreEqual("Link_%s-0123.nes", OutputFilenameFormatter.Format("%a-%s.nes", "FLAGS", "0123", "HASH", slotName: "Link?%s"));
+        Assert.AreEqual("Z2-.nes", OutputFilenameFormatter.Format("Z2-%a.nes", "FLAGS", "0123", "HASH"));
+    }
+
+    [TestMethod]
     public void OutputFilenameTemplateIsIgnoredByFlags()
     {
         RandomizerConfiguration config = new();

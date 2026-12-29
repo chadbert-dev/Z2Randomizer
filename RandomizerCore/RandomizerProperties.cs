@@ -147,6 +147,8 @@ public class RandomizerProperties
     public bool AddPalaceElevators { get; set; }
     public bool ShowSimilarItemsAsZelda2 { get; set; }
     [NotMapped]
+    public bool DeathLink { get; set; }
+    [NotMapped]
     public bool HintMarkers { get; set; }
     [NotMapped]
     public ProgressionBalancing ProgressionBalancing { get; set; } = ProgressionBalancing.NORMAL;

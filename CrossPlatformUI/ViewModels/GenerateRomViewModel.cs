@@ -139,7 +139,8 @@ Seed: {config.Seed}
                             config.Seed,
                             randomizer.Hash,
                             version: versionstr,
-                            marioMode: config.MarioMode
+                            marioMode: config.MarioMode,
+                            slotName: config.ArchipelagoMode ? config.ArchipelagoSlotName?.Trim() : null
                         );
                         var basename = Path.GetFileNameWithoutExtension(filename);
                         if (string.IsNullOrEmpty(basename))

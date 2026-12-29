@@ -382,7 +382,8 @@ public class RandomizerViewModel : ReactiveObject, IRoutableViewModel, IActivata
             }
             var version = Assembly.GetEntryAssembly()!.GetName().Version!;
             var filename = OutputFilenameFormatter.Format(config.OutputFilenameTemplate, config.SerializeFlags(), config.Seed,
-                randomizer.Hash, version: $"{version.Major}.{version.Minor}.{version.Build}", marioMode: config.MarioMode);
+                randomizer.Hash, version: $"{version.Major}.{version.Minor}.{version.Build}", marioMode: config.MarioMode,
+                slotName: config.ArchipelagoMode ? config.ArchipelagoSlotName?.Trim() : null);
             var basename = Path.GetFileNameWithoutExtension(filename);
             if (string.IsNullOrEmpty(basename)) basename = filename;
 

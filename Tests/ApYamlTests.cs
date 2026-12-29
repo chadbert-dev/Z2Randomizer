@@ -69,6 +69,7 @@ public class ApYamlTests
               hash: "ABCDEF"
               progression_balancing: 50
               show_similar_items_as_zelda2: false
+              death_link: false
               replace_fire_with_dash: false
               start_magic_containers: 4
               start_heart_containers: 4
@@ -267,6 +268,18 @@ public class ApYamlTests
         props.ShowSimilarItemsAsZelda2 = true;
 
         Build(props, Manifest(), Routes()).Should().Contain("  show_similar_items_as_zelda2: true\n");
+    }
+
+    [TestMethod]
+    public void Build_WritesDeathLink()
+    {
+        var props = Props();
+
+        Build(props, Manifest(), Routes()).Should().Contain("  death_link: false\n");
+
+        props.DeathLink = true;
+
+        Build(props, Manifest(), Routes()).Should().Contain("  death_link: true\n");
     }
 
     [TestMethod]

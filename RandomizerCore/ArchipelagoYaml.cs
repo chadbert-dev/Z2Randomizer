@@ -112,6 +112,8 @@ public static partial class ApYamlBuilder
         sb.Append("  progression_balancing: ").Append((int)props.ProgressionBalancing).Append('\n');
         // other games' items with a similar name to a Zelda II item are shown as that item
         sb.Append("  show_similar_items_as_zelda2: ").Append(props.ShowSimilarItemsAsZelda2 ? "true" : "false").Append('\n');
+        // when one player with this on dies, the others with it on die too
+        sb.Append("  death_link: ").Append(props.DeathLink ? "true" : "false").Append('\n');
         sb.Append("  replace_fire_with_dash: ").Append(props.ReplaceFireWithDash ? "true" : "false").Append('\n');
         sb.Append("  start_magic_containers: ").Append(props.StartMagicContainers).Append('\n');
         sb.Append("  start_heart_containers: ").Append(props.StartHearts).Append('\n');
