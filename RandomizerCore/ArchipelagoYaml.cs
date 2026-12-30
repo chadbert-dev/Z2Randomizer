@@ -120,6 +120,8 @@ public static partial class ApYamlBuilder
         // only a game over is sent, not each death
         bool onGameOver = props is { DeathLink: true, DeathLinkMode: DeathLinkMode.GAME_OVER };
         sb.Append("  death_link_on_game_over: ").Append(onGameOver ? "true" : "false").Append('\n');
+        // reading a hint in the game creates the matching server hint
+        sb.Append("  send_hints_to_server: ").Append(props.SendHintsToServer ? "true" : "false").Append('\n');
         sb.Append("  replace_fire_with_dash: ").Append(props.ReplaceFireWithDash ? "true" : "false").Append('\n');
         sb.Append("  start_magic_containers: ").Append(props.StartMagicContainers).Append('\n');
         sb.Append("  start_heart_containers: ").Append(props.StartHearts).Append('\n');

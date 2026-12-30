@@ -899,6 +899,13 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
     private bool hintMarkers = true;
 
     /// <summary>
+    /// Written to the Archipelago YAML as send_hints_to_server: reading an in-game hint creates the matching server hint.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    private bool sendHintsToServer = true;
+
+    /// <summary>
     /// The slot name from the player's Archipelago YAML, stored in the ROM. At most 16 characters.
     /// </summary>
     [Reactive]
@@ -1549,6 +1556,7 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
         properties.DeathLinkMode = deathLinkMode;
         properties.DeathLinkAmnesty = deathLinkAmnesty;
         properties.HintMarkers = hintMarkers;
+        properties.SendHintsToServer = sendHintsToServer;
         properties.ProgressionBalancing = progressionBalancing;
         if (archipelagoMode)
         {

@@ -72,6 +72,7 @@ public class ApYamlTests
               death_link: false
               death_link_amnesty: 0
               death_link_on_game_over: false
+              send_hints_to_server: false
               replace_fire_with_dash: false
               start_magic_containers: 4
               start_heart_containers: 4
@@ -305,6 +306,30 @@ public class ApYamlTests
             $"  death_link: {(on ? "true" : "false")}\n" +
             $"  death_link_amnesty: {expectedAmnesty}\n" +
             $"  death_link_on_game_over: {(expectedGameOver ? "true" : "false")}\n");
+    }
+
+    [TestMethod]
+    public void Build_WritesSendHintsToServer()
+    {
+        var props = Props();
+
+        Build(props, Manifest(), Routes()).Should().Contain("  send_hints_to_server: false\n");
+
+        props.SendHintsToServer = true;
+
+        Build(props, Manifest(), Routes()).Should().Contain("  send_hints_to_server: true\n");
+    }
+
+    [TestMethod]
+    public void SendHintsToServer_IsOnByDefault_AndNotInTheFlags()
+    {
+        var config = new RandomizerConfiguration();
+        config.SendHintsToServer.Should().BeTrue();
+        string before = config.SerializeFlags();
+
+        config.SendHintsToServer = false;
+
+        config.SerializeFlags().Should().Be(before);
     }
 
     [TestMethod]

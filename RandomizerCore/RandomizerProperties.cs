@@ -155,6 +155,8 @@ public class RandomizerProperties
     [NotMapped]
     public bool HintMarkers { get; set; }
     [NotMapped]
+    public bool SendHintsToServer { get; set; }
+    [NotMapped]
     public ProgressionBalancing ProgressionBalancing { get; set; } = ProgressionBalancing.NORMAL;
     [NotMapped]
     public string ArchipelagoSlotName { get; set; } = "";

@@ -14,6 +14,7 @@
 - Spell Item Hints work in Archipelago Mode: the hint for a spell item that Archipelago places (trophy, medicine, kid, mirror, water, downstab, upstab) is left for the Archipelago client to fill in with where the item landed. The YAML lists these hints as `spell_hint_slots`.
 - Fixed a soft lock in Archipelago Mode where receiving an item while a crystal was being placed in a palace statue left Link frozen with no refill.
 - The stats screen in Archipelago Mode now shows when you received the Glove, Raft, Boots, Hammer and the Jump, Fairy, Reflect and Thunder spells. This needs a newly generated ROM and an updated apworld, and is not available with Mario Mode.
+- Added a "Send in-game hints as server hints" option (Archipelago tab) that sets the send_hints_to_server option in the Archipelago YAML. When it is on, reading a helpful hint, a spell item hint or a town sign creates the matching server hint for free. It is on by default and needs an updated apworld.
 - With "Add palace elevators" on, a locked palace entrance elevator is now drawn in a different color with a keyhole in the middle.
 
 ## Version 5.2.5 - October 24, 2026
