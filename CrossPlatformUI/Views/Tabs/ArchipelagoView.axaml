@@ -52,6 +52,47 @@
             >
                 <ToolTip.Tip><TextBlock Text="{x:Static lang:Resources.DeathLinkToolTip}"/></ToolTip.Tip>
             </CheckBox>
+            <StackPanel Margin="32 0 0 0">
+                <StackPanel.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="Config.ArchipelagoMode"/>
+                        <Binding Path="Config.DeathLink"/>
+                    </MultiBinding>
+                </StackPanel.IsVisible>
+                <RadioButton
+                    GroupName="DeathLinkMode"
+                    IsChecked="{Binding Config.DeathLinkMode, Converter={x:Static ui:Util.EnumEquals}, ConverterParameter={x:Static rc:DeathLinkMode.EACH_DEATH}}"
+                    Content="Each Death"
+                >
+                    <ToolTip.Tip><TextBlock Text="{x:Static lang:Resources.DeathLinkEachDeathToolTip}"/></ToolTip.Tip>
+                </RadioButton>
+                <RadioButton
+                    GroupName="DeathLinkMode"
+                    IsChecked="{Binding Config.DeathLinkMode, Converter={x:Static ui:Util.EnumEquals}, ConverterParameter={x:Static rc:DeathLinkMode.AMNESTY}}"
+                    Content="Death Amnesty"
+                >
+                    <ToolTip.Tip><TextBlock Text="{x:Static lang:Resources.DeathLinkAmnestyToolTip}"/></ToolTip.Tip>
+                </RadioButton>
+                <NumericUpDown
+                    IsVisible="{Binding Config.DeathLinkMode, Converter={x:Static ui:Util.EnumEquals}, ConverterParameter={x:Static rc:DeathLinkMode.AMNESTY}}"
+                    Margin="32 0 0 0"
+                    Width="140"
+                    Height="72"
+                    HorizontalAlignment="Left"
+                    Value="{Binding Config.DeathLinkAmnesty}"
+                    FormatString="N0" ParsingNumberStyle="Integer"
+                    ClipValueToMinMax="True" Minimum="1" Maximum="10" assists:TextFieldAssist.Hints="Deaths forgiven"
+                >
+                    <ToolTip.Tip><TextBlock Text="{x:Static lang:Resources.DeathLinkAmnestyToolTip}"/></ToolTip.Tip>
+                </NumericUpDown>
+                <RadioButton
+                    GroupName="DeathLinkMode"
+                    IsChecked="{Binding Config.DeathLinkMode, Converter={x:Static ui:Util.EnumEquals}, ConverterParameter={x:Static rc:DeathLinkMode.GAME_OVER}}"
+                    Content="On Game Over"
+                >
+                    <ToolTip.Tip><TextBlock Text="{x:Static lang:Resources.DeathLinkGameOverToolTip}"/></ToolTip.Tip>
+                </RadioButton>
+            </StackPanel>
             <CheckBox
                 IsVisible="{Binding Config.ArchipelagoMode}"
                 IsChecked="{Binding Config.HintMarkers}"

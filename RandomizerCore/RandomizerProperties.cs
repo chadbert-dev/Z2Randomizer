@@ -149,6 +149,10 @@ public class RandomizerProperties
     [NotMapped]
     public bool DeathLink { get; set; }
     [NotMapped]
+    public DeathLinkMode DeathLinkMode { get; set; } = DeathLinkMode.EACH_DEATH;
+    [NotMapped]
+    public int DeathLinkAmnesty { get; set; } = 3;
+    [NotMapped]
     public bool HintMarkers { get; set; }
     [NotMapped]
     public ProgressionBalancing ProgressionBalancing { get; set; } = ProgressionBalancing.NORMAL;

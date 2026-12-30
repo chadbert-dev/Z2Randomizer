@@ -868,6 +868,22 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
     private bool deathLink = false;
 
     /// <summary>
+    /// Which deaths DeathLink sends. Written to the Archipelago YAML as death_link_amnesty and death_link_on_game_over.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    private DeathLinkMode deathLinkMode = DeathLinkMode.EACH_DEATH;
+
+    /// <summary>
+    /// How many deaths are forgiven before one is sent, when the DeathLink mode is Death Amnesty.
+    /// </summary>
+    [Reactive]
+    [IgnoreInFlags]
+    [Minimum(1)]
+    [Maximum(10)]
+    private int deathLinkAmnesty = 3;
+
+    /// <summary>
     /// Written to the Archipelago YAML as progression_balancing (0-99). 50 is Archipelago's default.
     /// </summary>
     [Reactive]
@@ -1530,6 +1546,8 @@ public sealed partial class RandomizerConfiguration() : INotifyPropertyChanged
         properties.AddPalaceElevators = archipelagoMode && addPalaceElevators;
         properties.ShowSimilarItemsAsZelda2 = showSimilarItemsAsZelda2;
         properties.DeathLink = deathLink;
+        properties.DeathLinkMode = deathLinkMode;
+        properties.DeathLinkAmnesty = deathLinkAmnesty;
         properties.HintMarkers = hintMarkers;
         properties.ProgressionBalancing = progressionBalancing;
         if (archipelagoMode)

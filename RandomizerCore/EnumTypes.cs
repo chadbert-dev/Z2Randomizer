@@ -901,6 +901,20 @@ public enum ProgressionBalancing
     EXTREME = 99,
 }
 
+/// <summary>
+/// Which of the player's own deaths are sent to the other DeathLink players.
+/// </summary>
+[DefaultValue(EACH_DEATH)]
+public enum DeathLinkMode
+{
+    [Description("Each Death")]
+    EACH_DEATH,
+    [Description("Death Amnesty")]
+    AMNESTY,
+    [Description("On Game Over")]
+    GAME_OVER,
+}
+
 [DefaultValue(PATH)]
 public enum RiverDevilBlockerOption
 {

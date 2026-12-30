@@ -350,6 +350,17 @@ to a Zelda II item (for example a Candle, Key or Heart Container) are shown as t
 <value>When you die, everyone else with DeathLink on dies too, and the other way around. A death that arrives
 on the overworld happens the next time you enter a side view area.</value>
 	</data>
+	<data name="DeathLinkEachDeathToolTip" xml:space="preserve">
+<value>Every death of yours is sent to the other players.</value>
+	</data>
+	<data name="DeathLinkAmnestyToolTip" xml:space="preserve">
+<value>This many deaths are forgiven, then the next one is sent and the count starts over. For example, 1 sends
+every 2nd death and 3 sends every 4th death. Deaths caused by other players don't count.</value>
+	</data>
+	<data name="DeathLinkGameOverToolTip" xml:space="preserve">
+<value>Only a game over is sent, not each death. A game over caused by another player's death is not sent.
+Deaths from other players still cost you one life.</value>
+	</data>
 	<data name="ProgressionBalancingToolTip" xml:space="preserve">
 <value>Archipelago's progression_balancing option, written to the ap.yaml. Higher values make Archipelago move
 progression items to earlier spheres so you wait less on other players. Normal is 50 (Archipelago's default),

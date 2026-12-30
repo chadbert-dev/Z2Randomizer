@@ -70,6 +70,8 @@ public class ApYamlTests
               progression_balancing: 50
               show_similar_items_as_zelda2: false
               death_link: false
+              death_link_amnesty: 0
+              death_link_on_game_over: false
               replace_fire_with_dash: false
               start_magic_containers: 4
               start_heart_containers: 4
@@ -280,6 +282,41 @@ public class ApYamlTests
         props.DeathLink = true;
 
         Build(props, Manifest(), Routes()).Should().Contain("  death_link: true\n");
+    }
+
+    [TestMethod]
+    [DataRow(false, DeathLinkMode.EACH_DEATH, 3, 0, false)]
+    [DataRow(false, DeathLinkMode.AMNESTY, 3, 0, false)]
+    [DataRow(false, DeathLinkMode.GAME_OVER, 3, 0, false)]
+    [DataRow(true, DeathLinkMode.EACH_DEATH, 3, 0, false)]
+    [DataRow(true, DeathLinkMode.AMNESTY, 1, 1, false)]
+    [DataRow(true, DeathLinkMode.AMNESTY, 10, 10, false)]
+    [DataRow(true, DeathLinkMode.AMNESTY, 0, 1, false)]
+    [DataRow(true, DeathLinkMode.AMNESTY, 99, 10, false)]
+    [DataRow(true, DeathLinkMode.GAME_OVER, 3, 0, true)]
+    public void Build_WritesTheDeathLinkMode(bool on, DeathLinkMode mode, int amnesty, int expectedAmnesty, bool expectedGameOver)
+    {
+        var props = Props();
+        props.DeathLink = on;
+        props.DeathLinkMode = mode;
+        props.DeathLinkAmnesty = amnesty;
+
+        Build(props, Manifest(), Routes()).Should().Contain(
+            $"  death_link: {(on ? "true" : "false")}\n" +
+            $"  death_link_amnesty: {expectedAmnesty}\n" +
+            $"  death_link_on_game_over: {(expectedGameOver ? "true" : "false")}\n");
+    }
+
+    [TestMethod]
+    public void DeathLinkMode_IsNotInTheFlags()
+    {
+        var config = new RandomizerConfiguration();
+        string before = config.SerializeFlags();
+
+        config.DeathLinkMode = DeathLinkMode.AMNESTY;
+        config.DeathLinkAmnesty = 7;
+
+        config.SerializeFlags().Should().Be(before);
     }
 
     [TestMethod]

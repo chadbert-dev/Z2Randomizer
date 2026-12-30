@@ -114,6 +114,12 @@ public static partial class ApYamlBuilder
         sb.Append("  show_similar_items_as_zelda2: ").Append(props.ShowSimilarItemsAsZelda2 ? "true" : "false").Append('\n');
         // when one player with this on dies, the others with it on die too
         sb.Append("  death_link: ").Append(props.DeathLink ? "true" : "false").Append('\n');
+        // how many deaths are forgiven before one is sent, 0 = every death is sent
+        int amnesty = props is { DeathLink: true, DeathLinkMode: DeathLinkMode.AMNESTY } ? Math.Clamp(props.DeathLinkAmnesty, 1, 10) : 0;
+        sb.Append("  death_link_amnesty: ").Append(amnesty).Append('\n');
+        // only a game over is sent, not each death
+        bool onGameOver = props is { DeathLink: true, DeathLinkMode: DeathLinkMode.GAME_OVER };
+        sb.Append("  death_link_on_game_over: ").Append(onGameOver ? "true" : "false").Append('\n');
         sb.Append("  replace_fire_with_dash: ").Append(props.ReplaceFireWithDash ? "true" : "false").Append('\n');
         sb.Append("  start_magic_containers: ").Append(props.StartMagicContainers).Append('\n');
         sb.Append("  start_heart_containers: ").Append(props.StartHearts).Append('\n');
